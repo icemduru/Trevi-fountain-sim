@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Unused / uncompressed local 3D model backups & reference notes
+fontana_di_trevi_8mb.glb
+fontana_di_trevi_16mb.glb
+fontana_di_trevi_miguel_48mb.glb
+fontana_di_trevi_miguel_opt.glb
+fontana_di_trevi_raiz_32mb.glb
+credit_for_glb_*.txt
+*.jpeg
+*.jpg

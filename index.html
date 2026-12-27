@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fontana di Trevi — Interactive 3D Coin Toss</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas" aria-label="Interactive 3D Trevi Fountain"></canvas>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-ring" aria-hidden="true"></div>
+      <p class="loader-title">Fontana di Trevi simulation</p>
+      <p class="loader-tagline">Skip the plane ticket — make a wish and toss a coin.</p>
+      <p id="loading-text" class="loader-subtitle">Loading 3D sculpture…</p>
+    </div>
+  </div>
+
+  <!-- Top-Left Title & Coin Counter -->
+  <header class="hud-top-left">
+    <div class="title-badge">
+      <h1>Fontana di Trevi simulation</h1>
+      <div class="coin-counter" aria-live="polite">
+        <span class="coin-dot" aria-hidden="true"></span>
+        <span id="coin-count">0</span>
+        <span id="coin-label">coins tossed</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top-Right Quick Control (Reset Camera) -->
+  <div class="hud-top-right">
+    <button id="reset-camera" class="icon-btn" type="button" title="Reset camera view" aria-label="Reset camera view">
+      <span aria-hidden="true">↺</span>
+      <span>Reset View</span>
+    </button>
+  </div>
+
+  <!-- Floating Wish Toast -->
+  <div id="wish-toast" class="wish-toast" role="status" aria-live="polite"></div>
+
+  <!-- Bottom-Left Minimal Controls Hint -->
+  <div class="corner-hint" aria-hidden="true">Drag to look · WASD to walk · Space/Click to toss</div>
+
+  <!-- Bottom-Center Coin Toss Controls -->
+  <div class="hud-bottom">
+    <div class="control-bar">
+      <input
+        id="wish-input"
+        type="text"
+        maxlength="80"
+        placeholder="Make a wish (optional)…"
+        aria-label="Optional wish attached to your coin toss"
+        autocomplete="off"
+      />
+      <button id="toss-btn" class="primary-btn" type="button">
+        <span class="btn-coin" aria-hidden="true">●</span>
+        Toss a Coin
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal Unobtrusive Footer -->
+  <footer class="site-footer">
+    <span>Fan-made interactive tribute — not affiliated with the City of Rome</span>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <span>
+      Done by
+      <a
+        href="https://github.com/icemduru/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >github.com/icemduru</a>
+    </span>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <!-- CC BY 4.0 3D model credit -->
+    <span>
+      3D model:
+      <a
+        href="https://skfb.ly/6RKoL"
+        target="_blank"
+        rel="noopener noreferrer"
+      >“Fontana di Trevi - Rome, Italy - 1732”</a>
+      by <a href="https://sketchfab.com/RaizVR" target="_blank" rel="noopener noreferrer">Raiz</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, compressed for web)
+    </span>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
